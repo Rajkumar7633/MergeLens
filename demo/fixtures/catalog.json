@@ -1,0 +1,15 @@
+{
+  "repos": {
+    "acme/review-bot-demo": {
+      "12": {
+        "headSha": "abc123def4567890abc123def4567890abc123de",
+        "title": "Add item search",
+        "diffFile": "pr-12.diff"
+      }
+    }
+  },
+  "files": {
+    "src/main/java/com/acme/search/ItemSearch.java": "files/ItemSearch.java",
+    ".review.yml": "files/review.yml"
+  }
+}

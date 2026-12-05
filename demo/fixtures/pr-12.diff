@@ -1,0 +1,48 @@
+diff --git a/src/main/java/com/acme/search/ItemSearch.java b/src/main/java/com/acme/search/ItemSearch.java
+index 1111111..2222222 100644
+--- a/src/main/java/com/acme/search/ItemSearch.java
++++ b/src/main/java/com/acme/search/ItemSearch.java
+@@ -0,0 +1,29 @@
++package com.acme.search;
++
++import java.util.ArrayList;
++import java.util.List;
++
++public class ItemSearch {
++    private final OrderRepository orderRepository;
++
++    public List<String> search(String q) {
++        String sql = "SELECT * FROM items WHERE name = '" + q + "'";
++        return List.of(sql);
++    }
++
++    public String token() {
++        String password = "SuperSecret123";
++        return password;
++    }
++
++    public List<Order> orders(List<Long> ids) {
++        List<Order> all = new ArrayList<>();
++        for (Long id : ids) {
++            all.add(orderRepository.findById(id).orElse(null));
++        }
++        return all;
++    }
++}
++
++interface OrderRepository { java.util.Optional<Order> findById(Long id); }
++interface Order {}
+diff --git a/src/main/java/com/acme/search/SearchController.java b/src/main/java/com/acme/search/SearchController.java
+index 3333333..4444444 100644
+--- a/src/main/java/com/acme/search/SearchController.java
++++ b/src/main/java/com/acme/search/SearchController.java
+@@ -0,0 +1,9 @@
++package com.acme.search;
++
++public class SearchController {
++    private final OrderRepository orderRepository;
++
++    public Order one(Long id) {
++        return orderRepository.findById(id).orElse(null);
++    }
++}

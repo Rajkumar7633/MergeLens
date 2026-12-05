@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: review-bot
+    folder: Review Bot
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

@@ -1,0 +1,84 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  kafka:
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    listener:
+      ack-mode: record
+      observation-enabled: true
+    template:
+      observation-enabled: true
+  data:
+    redis:
+      timeout: 300ms
+      connect-timeout: 300ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: db,ping
+        liveness:
+          include: ping
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+logging:
+  pattern:
+    level: "%5p [run=%X{runId:-}] [trace=%X{traceId:-}]"
+
+reviewbot:
+  webhook-secret: ${GITHUB_WEBHOOK_SECRET:dev-webhook-secret}
+  redis:
+    enabled: ${REVIEWBOT_REDIS_ENABLED:true}
+  llm:
+    provider: ${REVIEWBOT_LLM_PROVIDER:heuristic}
+    api-base-url: ${REVIEWBOT_LLM_API_BASE_URL:}
+    api-key: ${REVIEWBOT_LLM_API_KEY:}
+    api-model: ${REVIEWBOT_LLM_API_MODEL:}
+    api-max-output-tokens: ${REVIEWBOT_LLM_API_MAX_OUTPUT_TOKENS:1024}
+    ollama-base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:llama3.2}
+    verifier-model: ${OLLAMA_VERIFIER_MODEL:qwen2.5:3b}
+    fallback-model: heuristic
+    timeout-seconds: ${REVIEWBOT_LLM_TIMEOUT_SECONDS:${OLLAMA_TIMEOUT_SECONDS:60}}
+  github:
+    mode: ${REVIEWBOT_GITHUB_MODE:fixture}
+    app-id: ${GITHUB_APP_ID:}
+    private-key-path: ${GITHUB_PRIVATE_KEY_PATH:}
+    installation-id: ${GITHUB_INSTALLATION_ID:0}
+    api-base-url: ${GITHUB_API_BASE_URL:https://api.github.com}
+    fixture-root: ${REVIEWBOT_FIXTURE_ROOT:demo/fixtures}
+  deadline:
+    seconds: ${REVIEWBOT_DEADLINE_SECONDS:360}
+  budget:
+    max-steps: 8
+    max-tokens: 8000

@@ -1,0 +1,14 @@
+{
+  "title": "Review bot",
+  "uid": "review-bot",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Dead outbox messages",
+      "targets": [{ "expr": "sum(reviewbot_outbox_dead_total)", "refId": "A" }],
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 }
+    }
+  ],
+  "time": { "from": "now-6h", "to": "now" }
+}

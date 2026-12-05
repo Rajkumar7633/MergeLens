@@ -1,0 +1,5 @@
+# Read from the pull request's base commit. Keys in the repo_rules table override these.
+ignorePaths:
+  - "**/generated/**"
+disabledCategories: []
+autoPostLow: false

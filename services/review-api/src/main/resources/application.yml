@@ -1,0 +1,17 @@
+spring:
+  config:
+    import: classpath:reviewbot-shared.yml
+  application:
+    name: review-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reviewbot}
+    username: ${DB_USER:reviewbot}
+    password: ${DB_PASSWORD:reviewbot}
+    hikari:
+      maximum-pool-size: 5
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: review-api
+server:
+  port: ${SERVER_PORT:8083}

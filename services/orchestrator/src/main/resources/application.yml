@@ -1,0 +1,21 @@
+spring:
+  config:
+    import: classpath:reviewbot-shared.yml
+  application:
+    name: orchestrator
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reviewbot}
+    username: ${DB_USER:reviewbot}
+    password: ${DB_PASSWORD:reviewbot}
+    hikari:
+      maximum-pool-size: 5
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: orchestrator
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+server:
+  port: ${SERVER_PORT:8081}
